@@ -230,9 +230,144 @@ select date_add(curdate(),interval 1 week)as"After one week";
 select job,avg(salary) from employee group by job;
 ![Screenshot_2024-11-05-14-51-36-52_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/659f895d-5542-4d41-b24a-776f17c97b38)
 56)
-
-
-
-
-
-
+select job,count(emp_id) from employee group by job;
+![Screenshot_2024-11-05-14-52-52-16_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/eac2fe1e-07ec-4efa-b100-6a21bb413a9f)
+57)
+select job,salary from employee group by job;
+![Screenshot_2024-11-05-14-57-37-03_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/c0b60ea5-1dbf-4ffc-9598-74ca3b7e327e)
+58)
+select job,ename from employee group by job;
+![Screenshot_2024-11-05-14-58-37-24_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/eda70899-e0b7-453e-b049-9e9b57b3905d)
+59)
+select job,count(emp_id) from employee group by job
+having count(emp_id)>1;
+![Screenshot_2024-11-05-14-59-34-88_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/d065989d-d106-4495-ac5b-9e37fffb645f)
+60)
+select job,count(emp_id) from employee group by job
+having count(emp_id)>1
+order by job
+![Screenshot_2024-11-05-15-01-11-42_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/4d2dd8b8-6090-43b9-aab0-388902c12b76)
+61)
+select job,count(emp_id) from employee where salary>80000 group by job
+having count(emp_id)>1
+order by job;
+![Screenshot_2024-11-05-15-02-37-09_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/2b9d6dcb-0d7e-4e50-af28-6e2485a9549c)
+62)
+create table employee(
+emp_id int AUTO_INCREMENT,
+ename varchar(20) not null,
+job varchar(30) default 'unassigned',
+salary int,
+pan varchar(30) unique,
+check (salary>50000)
+);
+![Screenshot_2024-11-05-15-04-27-48_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/5d7519a8-2603-4960-b1da-0cc2440f5363)
+63)
+alter table employee
+modify ename varchar(30) not null;
+64)
+alter table employee
+alter job set default 'unassigned';
+65)
+alter table employee
+alter job drop default;
+66)
+alter table employee
+add constraint check_salary check (salary>50000);
+**FOREIGN KEY**
+67)
+CREATE table branch(
+  branch_id int primary key,
+  br_name varchar(30) not null,
+  addr varchar(150));
+insert into Branch values(1,'Salem','17,AST COMPLEX'),(2,'Namakkal','7,Nehru stree'),(3,'Theni','28,Rajaji colony');
+![Screenshot_2024-11-05-15-07-53-53_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/ed16cdad-8d22-4cec-a68c-00ba9c1d739e)
+68)
+create table employee(
+emp_id int ,
+ename varchar(20),
+job varchar(30),
+salary int,
+branch_id int,
+constraint fr_branchid foreign key(branch_id) references branch(branch_id)
+);
+insert into employee values(1,'Priya','Teacher',55000,2);
+insert into employee values(2,'Deva','Engineer',80000,3);
+insert into employee values(3,'Mathi','HR',90000,1);
+insert into employee values(4,'Pooja','CEO',95000,2);
+insert into employee values(5,'Preethi','Manager',58000,3);
+insert into employee values(6,'Dharshini','Dentist',60000,1);
+insert into employee values(7,'Sneha','HR',85000,2);
+insert into employee values(8,'Rithani','Professor',92000,3);
+insert into employee values(9,'Shree','Manager',57000,2);
+insert into employee values(10,'Swetha','CEO',95000,3);
+![Screenshot_2024-11-05-15-09-37-45_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/39f17487-5427-43c6-aa6e-21fa9cb5291b)
+**INDEX**
+69)
+create index name_index on employee(ename);
+creating index
+70)
+alter table 
+drop index name_index;**ON DELETE**
+71)
+delete from Branch where branch_id=2;72)
+![Screenshot_2024-11-05-15-23-12-56_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/2c3629fa-3e28-4424-82c2-2155fdc89ff3)
+**JOINS**
+72)
+SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee join Branch
+on employee.branch_id=branch.branch_id;
+![Screenshot_2024-11-05-15-33-42-75_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/15df975d-ccee-4d03-b263-481a6bb25d40)
+73)
+SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee inner join Branch
+on employee.branch_id=branch.branch_id order by employee.emp_id;
+![Screenshot_2024-11-05-15-33-42-75_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/5205ee96-3462-4e4a-b850-909f83faeade)
+74)
+SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee left join Branch
+on employee.branch_id=branch.branch_id order by employee.emp_id;
+![Screenshot_2024-11-05-15-33-42-75_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/f181e80e-6c68-463e-a4fe-f4d305cffdef)
+75)
+SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee cross join Branch
+on employee.branch_id=branch.bran
+![Screenshot_2024-11-05-15-33-42-75_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/9a52259d-969c-469b-b1f1-c98f4c0a62c5)
+ch_id order by employee.emp_id;
+76)
+select b.br_name,count(e.emp_id)
+from branch as b join employee as e
+on b.branch_id =e.branch_id 
+group by e.branch_id
+![Screenshot_2024-11-05-15-04-27-48_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/8fc427e5-146d-4168-b7f5-e3d65041a9a0)
+77)
+select * from employee
+where branch_id=(select branch_id from branch where br_name='Salem');
+![Screenshot_2024-11-05-15-33-42-75_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/ebff536b-136d-4f99-80ad-8c7b1f4bce40)
+78)
+select * from employee
+where salary=(select min(salary) from employee);
+![Screenshot_2024-11-05-18-16-25-40_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/9e1d1e35-83df-4cd9-a134-430ce0f59b87)
+79)
+select branch_id,br_name from branch
+where exists (select * from employee where job = "Manager" and branch.branch_id=employee.branch_id);
+![Screenshot_2024-11-05-18-18-25-50_965bbf4d18d205f782c6b8409c5773a4](https://github.com/user-attachments/assets/9732eb82-f926-44be-ac50-d7ab996f1b28)
+80)
+select * from branch 
+where branch_id= any(
+select branch_id from employee  where salary >60000)
+![Screenshot_2024-11-05-18-19-40-85_965bbf4d18d205f782c6b8409c5773a4](https://github.com/user-attachments/assets/f9ddf408-f0eb-4e66-8007-4500ae57483d)
+81)
+select * from employee
+where branch_id<>all(
+select * from branch 
+where br_name="salem");
+**VIEWS**
+82)
+CREATE VIEW emp_br as 
+SELECT employee.emp_id,employee.ename,employee.job,branch.br_name from employee join Branch
+on employee.branch_id=branch.branch_id;
+select * from emp_br;
+![Screenshot_2024-11-05-18-21-39-33_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/8c86aaf3-f554-4321-a044-8673dcbf5535)
+83)
+select * from emp_br
+where job ="Manager";
+![Screenshot_2024-11-05-18-24-09-75_965bbf4d18d205f782c6b8409c5773a4](https://github.com/user-attachments/assets/fa79e648-e0a2-4d6a-b8bb-e3cc949a8346)
+84)
+drop view emp_br;
