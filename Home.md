@@ -194,6 +194,43 @@ select ename,format(salary,0) salary from employee;
 ![Screenshot_2024-11-04-20-50-18-81_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/0e02bad8-8ba5-402f-a630-289f6829a030)
 43)
 select ucase(ename) name,salary from employee;
+44)
+select ename,char_length(ename) char_count from employee;
+45)
+select ename,concat("Rs",salary) from employee;
+46)
+select ename,left(job,3) from employee;
+**DATE AND Date functions in sql**
+47)
+alter table employee add column hire_date date;
+![Screenshot_2024-11-05-14-45-01-32_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/b3d5bcba-519a-497e-b0dd-fc19a5a076b5)
+48)
+update employee set hire_date="2005-08-18";
+![Screenshot_2024-11-05-14-46-32-23_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/bef6d86b-d8b8-49b4-a252-e6bc4f35c4ab)
+49)
+update employee set hire_date="2017-01-11"
+where job="Manager";
+![Screenshot_2024-11-05-14-48-20-40_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/2e6f6c79-05c8-43ee-a8b7-f13233ea5cbf)
+50)
+select now();
+to display current time
+51)
+select date();
+![Screenshot_2024-11-05-14-49-48-99_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/883ba750-b75c-45d1-9579-31cb3c7fce03)
+52)
+select date_format(date(),"%d/%m/%y");
+to format the date as date/month/year
+53)
+select datediff(curdate(),"2017-01-11");
+54)
+select date_add(curdate(),interval 1 day)as"After one day";
+select date_add(curdate(),interval 1 week)as"After one week";
+**GROUP BY AND HAVING**
+55)
+select job,avg(salary) from employee group by job;
+![Screenshot_2024-11-05-14-51-36-52_40deb401b9ffe8e1df2f1cc5ba480b12](https://github.com/user-attachments/assets/659f895d-5542-4d41-b24a-776f17c97b38)
+56)
+
 
 
 
